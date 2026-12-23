@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T07:49:30Z",
+  "title": "Design System: Data cleaner",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#171715",
+        "tonalRamp": ["oklch(15% 0.001 107)", "oklch(26% 0.002 107)", "oklch(38% 0.003 107)", "oklch(49% 0.004 107)", "oklch(61% 0.004 107)", "oklch(72% 0.003 107)", "oklch(84% 0.002 107)", "oklch(95% 0.001 107)"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#F7F6F2",
+        "tonalRamp": ["oklch(15% 0.001 95)", "oklch(26% 0.002 95)", "oklch(38% 0.004 95)", "oklch(49% 0.005 95)", "oklch(61% 0.005 95)", "oklch(72% 0.005 95)", "oklch(84% 0.003 95)", "oklch(95% 0.001 95)"]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Rail",
+        "canonical": "#F0EFEB",
+        "tonalRamp": ["oklch(15% 0.001 95)", "oklch(26% 0.002 95)", "oklch(38% 0.004 95)", "oklch(49% 0.005 95)", "oklch(61% 0.005 95)", "oklch(72% 0.005 95)", "oklch(84% 0.003 95)", "oklch(95% 0.001 95)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["oklch(15% 0.000 0)", "oklch(26% 0.000 0)", "oklch(38% 0.000 0)", "oklch(49% 0.000 0)", "oklch(61% 0.000 0)", "oklch(72% 0.000 0)", "oklch(84% 0.000 0)", "oklch(95% 0.000 0)"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#65635D",
+        "tonalRamp": ["oklch(15% 0.002 92)", "oklch(26% 0.004 92)", "oklch(38% 0.007 92)", "oklch(49% 0.010 92)", "oklch(61% 0.010 92)", "oklch(72% 0.008 92)", "oklch(84% 0.005 92)", "oklch(95% 0.001 92)"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#DEDDD7",
+        "tonalRamp": ["oklch(15% 0.002 99)", "oklch(26% 0.004 99)", "oklch(38% 0.006 99)", "oklch(49% 0.008 99)", "oklch(61% 0.008 99)", "oklch(72% 0.007 99)", "oklch(84% 0.004 99)", "oklch(95% 0.001 99)"]
+      },
+      "ink-dark": {
+        "role": "primary",
+        "displayName": "Ink dark",
+        "canonical": "#F7F7F4",
+        "tonalRamp": ["oklch(15% 0.001 106)", "oklch(26% 0.002 106)", "oklch(38% 0.003 106)", "oklch(49% 0.004 106)", "oklch(61% 0.004 106)", "oklch(72% 0.003 106)", "oklch(84% 0.002 106)", "oklch(95% 0.001 106)"]
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "#121310",
+        "tonalRamp": ["oklch(15% 0.001 122)", "oklch(26% 0.003 122)", "oklch(38% 0.005 122)", "oklch(49% 0.006 122)", "oklch(61% 0.006 122)", "oklch(72% 0.005 122)", "oklch(84% 0.003 122)", "oklch(95% 0.001 122)"]
+      },
+      "rail-dark": {
+        "role": "neutral",
+        "displayName": "Rail dark",
+        "canonical": "#181915",
+        "tonalRamp": ["oklch(15% 0.002 118)", "oklch(26% 0.004 118)", "oklch(38% 0.006 118)", "oklch(49% 0.008 118)", "oklch(61% 0.008 118)", "oklch(72% 0.007 118)", "oklch(84% 0.004 118)", "oklch(95% 0.001 118)"]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface dark",
+        "canonical": "#1C1D19",
+        "tonalRamp": ["oklch(15% 0.002 118)", "oklch(26% 0.003 118)", "oklch(38% 0.006 118)", "oklch(49% 0.008 118)", "oklch(61% 0.008 118)", "oklch(72% 0.006 118)", "oklch(84% 0.004 118)", "oklch(95% 0.001 118)"]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted dark",
+        "canonical": "#AAA99F",
+        "tonalRamp": ["oklch(15% 0.003 102)", "oklch(26% 0.006 102)", "oklch(38% 0.011 102)", "oklch(49% 0.014 102)", "oklch(61% 0.014 102)", "oklch(72% 0.012 102)", "oklch(84% 0.007 102)", "oklch(95% 0.002 102)"]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Line dark",
+        "canonical": "#34352F",
+        "tonalRamp": ["oklch(15% 0.002 115)", "oklch(26% 0.005 115)", "oklch(38% 0.008 115)", "oklch(49% 0.010 115)", "oklch(61% 0.010 115)", "oklch(72% 0.009 115)", "oklch(84% 0.005 115)", "oklch(95% 0.001 115)"]
+      },
+      "risk": {
+        "role": "semantic",
+        "displayName": "Risk",
+        "canonical": "#984008",
+        "tonalRamp": ["oklch(15% 0.028 46)", "oklch(26% 0.056 46)", "oklch(38% 0.094 46)", "oklch(49% 0.125 46)", "oklch(61% 0.125 46)", "oklch(72% 0.105 46)", "oklch(84% 0.060 46)", "oklch(95% 0.018 46)"]
+      },
+      "risk-dark": {
+        "role": "semantic",
+        "displayName": "Risk dark",
+        "canonical": "#FFAB6A",
+        "tonalRamp": ["oklch(15% 0.028 57)", "oklch(26% 0.056 57)", "oklch(38% 0.094 57)", "oklch(49% 0.125 57)", "oklch(61% 0.125 57)", "oklch(72% 0.105 57)", "oklch(84% 0.060 57)", "oklch(95% 0.018 57)"]
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "Success",
+        "canonical": "#006749",
+        "tonalRamp": ["oklch(15% 0.021 165)", "oklch(26% 0.043 165)", "oklch(38% 0.072 165)", "oklch(49% 0.096 165)", "oklch(61% 0.096 165)", "oklch(72% 0.080 165)", "oklch(84% 0.046 165)", "oklch(95% 0.013 165)"]
+      },
+      "success-dark": {
+        "role": "semantic",
+        "displayName": "Success dark",
+        "canonical": "#72E0AE",
+        "tonalRamp": ["oklch(15% 0.028 162)", "oklch(26% 0.056 162)", "oklch(38% 0.094 162)", "oklch(49% 0.125 162)", "oklch(61% 0.125 162)", "oklch(72% 0.105 162)", "oklch(84% 0.060 162)", "oklch(95% 0.018 162)"]
+      },
+      "error": {
+        "role": "semantic",
+        "displayName": "Error",
+        "canonical": "#AD2031",
+        "tonalRamp": ["oklch(15% 0.028 21)", "oklch(26% 0.056 21)", "oklch(38% 0.094 21)", "oklch(49% 0.125 21)", "oklch(61% 0.125 21)", "oklch(72% 0.105 21)", "oklch(84% 0.060 21)", "oklch(95% 0.018 21)"]
+      },
+      "error-dark": {
+        "role": "semantic",
+        "displayName": "Error dark",
+        "canonical": "#FFAFB9",
+        "tonalRamp": ["oklch(15% 0.021 11)", "oklch(26% 0.042 11)", "oklch(38% 0.071 11)", "oklch(49% 0.094 11)", "oklch(61% 0.094 11)", "oklch(72% 0.079 11)", "oklch(84% 0.045 11)", "oklch(95% 0.013 11)"]
+      }
+    },
+    "typographyMeta": {
+      "welcome": {
+        "displayName": "Welcome",
+        "purpose": "Opening question"
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Plan and tool headings"
+      },
+      "file": {
+        "displayName": "File",
+        "purpose": "Active file name"
+      },
+      "answer": {
+        "displayName": "Answer",
+        "purpose": "Assistant response"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Controls and table cells"
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Counts and consequences"
+      }
+    },
+    "breakpoints": [
+      {
+        "name": "compact-width",
+        "value": "720px"
+      },
+      {
+        "name": "short-height",
+        "value": "610px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Confirm the reviewed plan.",
+      "html": "<button type=\"button\" class=\"ds-button-primary\">Approve and apply plan</button>",
+      "css": ".ds-button-primary{font:14px 'Segoe UI',system-ui,sans-serif;color:var(--ink,light-dark(#171715,#f7f7f4));font-variant-numeric:tabular-nums;border:1px solid transparent;border-radius:8px;padding:8px 12px;background:var(--ink,light-dark(#171715,#f7f7f4));color:var(--on-action,light-dark(#fff,#171715));border-color:var(--ink,light-dark(#171715,#f7f7f4))}.ds-button-primary:hover:enabled{filter:brightness(.93)}.ds-button-primary:focus-visible{outline:2px solid var(--ink,light-dark(#171715,#f7f7f4));outline-offset:2px}.ds-button-primary:active:enabled{filter:brightness(.9)}"
+    },
+    {
+      "name": "Provider selector",
+      "kind": "button",
+      "refersTo": "button-provider",
+      "description": "Open connection choices.",
+      "html": "<button type=\"button\" class=\"ds-button-provider\">Offline<svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 12 12\"><path d=\"M3 5 6 8 9 5\" stroke=\"currentColor\" fill=\"none\"/></svg></button>",
+      "css": ".ds-button-provider{font:14px 'Segoe UI',system-ui,sans-serif;color:var(--ink,light-dark(#171715,#f7f7f4));font-variant-numeric:tabular-nums;border:1px solid transparent;border-radius:8px;padding:8px 12px;background:var(--surface,light-dark(#fff,#1c1d19));border-color:var(--line,light-dark(#deddd7,#34352f));padding:6px 12px;font-weight:500;display:inline-flex;gap:8px;align-items:center}.ds-button-provider:hover:enabled{filter:brightness(.93)}.ds-button-provider:focus-visible{outline:2px solid var(--ink,light-dark(#171715,#f7f7f4));outline-offset:2px}.ds-button-provider:active:enabled{filter:brightness(.9)}"
+    },
+    {
+      "name": "Prompt",
+      "kind": "button",
+      "refersTo": "button-prompt",
+      "description": "Offer a low-emphasis starting point.",
+      "html": "<button type=\"button\" class=\"ds-button-prompt\">Try sample</button>",
+      "css": ".ds-button-prompt{font:14px 'Segoe UI',system-ui,sans-serif;color:var(--ink,light-dark(#171715,#f7f7f4));font-variant-numeric:tabular-nums;border:1px solid transparent;border-radius:8px;padding:8px 12px;background:transparent}.ds-button-prompt:hover:enabled{background:var(--selection,color-mix(in srgb,var(--ink,light-dark(#171715,#f7f7f4)) 7%,transparent))}.ds-button-prompt:focus-visible{outline:2px solid var(--ink,light-dark(#171715,#f7f7f4));outline-offset:2px}.ds-button-prompt:active:enabled{filter:brightness(.9)}"
+    },
+    {
+      "name": "Current chat",
+      "kind": "nav",
+      "refersTo": "current-chat",
+      "description": "Mark the open conversation in the rail.",
+      "html": "<button type=\"button\" class=\"ds-current-chat\" aria-current=\"page\" disabled>Chat 1</button>",
+      "css": ".ds-current-chat{font:14px 'Segoe UI',system-ui,sans-serif;color:var(--ink,light-dark(#171715,#f7f7f4));font-variant-numeric:tabular-nums;border:1px solid transparent;border-radius:8px;padding:8px 12px;opacity:1;text-align:left;width:100%;background:var(--selection,color-mix(in srgb,var(--ink,light-dark(#171715,#f7f7f4)) 7%,transparent));font-weight:600}.ds-current-chat:hover:enabled{filter:brightness(.93)}.ds-current-chat:focus-visible{outline:2px solid var(--ink,light-dark(#171715,#f7f7f4));outline-offset:2px}.ds-current-chat:active:enabled{filter:brightness(.9)}"
+    },
+    {
+      "name": "Composer",
+      "kind": "input",
+      "refersTo": "composer",
+      "description": "Ask a question about the active file.",
+      "html": "<textarea rows=\"1\" class=\"ds-composer\" aria-label=\"Ask about your data\" placeholder=\"Ask about your data\"></textarea>",
+      "css": ".ds-composer{font:14px 'Segoe UI',system-ui,sans-serif;color:var(--ink,light-dark(#171715,#f7f7f4));font-variant-numeric:tabular-nums;font-size:16px;background:var(--surface,light-dark(#fff,#1c1d19));border:1px solid var(--line,light-dark(#deddd7,#34352f));border-radius:14px;width:100%;box-sizing:border-box;padding:14px;resize:none}.ds-composer::placeholder{color:var(--muted,light-dark(#65635d,#aaa99f))}.ds-composer:hover,.ds-composer:active,.ds-composer:focus{border-color:var(--ink,light-dark(#171715,#f7f7f4))}.ds-composer:focus-visible{outline:1px solid var(--ink,light-dark(#171715,#f7f7f4))}"
+    },
+    {
+      "name": "Review step",
+      "kind": "custom",
+      "refersTo": "review-step",
+      "description": "Show impact and risk before approval.",
+      "html": "<div class=\"ds-step\"><label><input type=\"checkbox\" checked> <strong>2. Fill with mode</strong> · Column 2</label><span>1 row · <span class=\"ds-risk\">Medium risk</span></span><small>Estimated values can bias summaries and obscure missingness.</small></div>",
+      "css": ".ds-step{font:14px 'Segoe UI',system-ui,sans-serif;color:var(--ink,light-dark(#171715,#f7f7f4));font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;line-height:1.55;border-bottom:1px solid var(--line,light-dark(#deddd7,#34352f));padding-bottom:10px}.ds-step input{accent-color:var(--ink,light-dark(#171715,#f7f7f4))}.ds-step label:hover,.ds-step label:active{cursor:pointer}.ds-step label:has(input:focus-visible){outline:2px solid var(--ink,light-dark(#171715,#f7f7f4));outline-offset:2px}.ds-risk{color:light-dark(#984008,#ffab6a)}.ds-step small{width:100%;padding-left:24px;font-size:13px;color:var(--muted,light-dark(#65635d,#aaa99f))}@media(max-width:720px){.ds-step>span{flex-basis:100%}.ds-step small{padding-left:0}}"
+    },
+    {
+      "name": "Impact comparison",
+      "kind": "custom",
+      "refersTo": "comparison-cell",
+      "description": "Compare the current and proposed counts.",
+      "html": "<table class=\"ds-counts\"><thead><tr><th>Measure</th><th>Before</th><th>Proposed</th><th>Change</th></tr></thead><tbody><tr><td>Missing</td><td>2</td><td>0</td><td>-2</td></tr></tbody></table>",
+      "css": ".ds-counts{font:14px 'Segoe UI',system-ui,sans-serif;color:var(--ink,light-dark(#171715,#f7f7f4));font-variant-numeric:tabular-nums;background:var(--surface,light-dark(#fff,#1c1d19));border-collapse:collapse;width:100%;text-align:right}.ds-counts :is(th,td){padding:4px 12px;border:1px solid var(--line,light-dark(#deddd7,#34352f))}.ds-counts th{font-weight:500;background:var(--selection,color-mix(in srgb,var(--ink,light-dark(#171715,#f7f7f4)) 7%,transparent));color:var(--muted,light-dark(#65635d,#aaa99f))}.ds-counts tr>:first-child{text-align:left}.ds-counts td:last-child{font-weight:600}@media(max-width:720px){.ds-counts :is(th,td){padding-inline:6px;font-size:13px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Reviewing a cleaning plan",
+    "overview": "A quiet conversation leaves room for an analyst to compare counts and decide what to change. The file and version stay above the discussion. Each proposed step pairs a choice with its likely effect.\n\nWarm paper and charcoal carry the same hierarchy. The strongest contrast belongs to the next decision.",
+    "keyCharacteristics": [
+      "One centered composer",
+      "A compact rail for recent chats",
+      "Ruled steps and aligned figures"
+    ],
+    "rules": [
+      {
+        "name": "Risk labels",
+        "body": "Write the risk level beside the affected count so analysts can assess it without relying on color.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep the file, version and proposed impact in the same conversation.",
+      "Do replace approval with a fresh preview action after an edit."
+    ],
+    "donts": [
+      "Don't expose sample cells by default.",
+      "Don't use colored fills for routine actions or turn individual steps into raised cards."
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+/* Streamlit owns layout, widgets and theme changes. Only scope custom styling to our keys. */
+:root {
+  --ink: light-dark(#171715, #f7f7f4);
+  --muted: light-dark(#65635d, #aaa99f);
+  --line: light-dark(#deddd7, #34352f);
+  --surface: light-dark(#fff, #1c1d19);
+  --selection: color-mix(in srgb, var(--ink) 7%, transparent);
+  --on-action: light-dark(#fff, #171715);
+  --measure: 840px;
+}
+:is(.st-key-rail, .st-key-topline, .st-key-workspace, .st-key-welcome, .st-key-composer, [role=dialog]) {
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--ink);
+  scrollbar-color: var(--muted) transparent;
+}
+:is(.st-key-workspace, .st-key-welcome, .st-key-composer, .st-key-topline) {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+:is(.st-key-workspace, .st-key-rail, .st-key-welcome, .st-key-topline, [role=dialog])
+  :is(button, textarea, input, summary, a):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+/* Remove the native caption fade before applying the secondary text color. */
+:is(.st-key-workspace, .st-key-rail, .st-key-welcome, [role=dialog])
+  :is([data-testid=stCaptionContainer], div:has(> [data-testid=stCaptionContainer])) {
+  opacity: 1;
+}
+:is(.st-key-workspace, .st-key-rail, .st-key-welcome, [role=dialog]) [data-testid=stCaptionContainer] p {
+  color: var(--muted);
+  font-size: 13px;
+}
+:is(.st-key-workspace, .st-key-welcome, [role=dialog]) p { line-height: 1.55; }
+:is(.st-key-workspace, .st-key-welcome) h1,
+.st-key-workspace h3 { letter-spacing: -.025em; text-wrap: balance; padding: 0; }
+:is(.st-key-composer, .st-key-start_box, [role=dialog]) :is(textarea,input)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+div:has(> [role=dialog]) { box-shadow: none; border-radius: 12px; }
+.st-key-workspace .stMultiSelect [data-tag] {
+  color: var(--ink);
+  background: var(--selection);
+  border: 1px solid var(--line);
+}
+.st-key-workspace .stMultiSelect [data-tag] :is(span, button) { color: var(--ink); }
+
+/* Compact conversation rail */
+.st-key-rail .product {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 24px;
+  font-size: 18px; font-weight: 700; letter-spacing: -.035em;
+}
+.product i {
+  width: 18px; height: 18px; border: 2px solid currentColor; border-radius: 4px;
+  display: grid; grid-template-rows: 1fr 1fr 1fr;
+}
+.product i::before, .product i::after {
+  content: ""; border-bottom: 1.5px solid currentColor;
+}
+.st-key-rail .stButton button > div { justify-content: start; text-align: left; }
+.st-key-rail .stButton button > div > span { justify-content: start; }
+.st-key-rail { min-height: calc(100dvh - 88px); }
+.st-key-rail .st-key-new_chat button { background: var(--surface); color: var(--ink); padding-inline: 12px; }
+.st-key-rail > .stElementContainer > .stMarkdown p {
+  margin: 0; padding-block: 28px 24px; font-size: 13px; color: var(--muted); font-weight: 500;
+}
+.st-key-rail [class*="st-key-current_"] { background: var(--selection); border-radius: 8px; }
+.st-key-rail [class*="st-key-current_"] button:disabled { color: var(--ink); opacity: 1; }
+.st-key-rail [class*="st-key-current_"] p { font-weight: 600; }
+.st-key-rail [class*="st-key-chat_"] button { padding: 8px 12px; text-align: left; overflow-wrap: anywhere; }
+.st-key-rail [class*="st-key-options_"] button { justify-content: center; }
+.st-key-rail .st-key-open_settings { margin-top: auto; padding-top: 24px; }
+:is(.st-key-delete,[class*="st-key-delete_"],.st-key-remove_dataset) button { color: light-dark(#ad2031,#ffafb9); }
+.st-key-provider_control button {
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  padding: 6px 12px; border-radius: 8px; font-weight: 500;
+}
+
+/* One composing surface. With no file the native upload action stays enabled. */
+.st-key-welcome {
+  padding-block-start: clamp(40px, calc(42dvh - 168px), 260px);
+  text-align: center;
+  max-width: 736px;
+}
+.st-key-welcome h1 { display: block; text-align: center; line-height: 1.18; padding-bottom: 16px; letter-spacing: -.035em; }
+.st-key-welcome > .stElementContainer > .stMarkdown p {
+  margin-top: 8px; text-align: center; color: var(--muted); font-size: 16px;
+}
+.st-key-start_box, .st-key-composer .stChatInput > div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.st-key-start_box { margin: 32px auto 16px; padding: 8px; text-align: left; }
+.st-key-start_box .stChatInput > div,
+.st-key-start_box section[role="presentation"] {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.st-key-start_box section[role="presentation"] { padding: 4px 8px 8px; text-align: left; }
+.st-key-start_box section[role="presentation"] button {
+  color: var(--on-action); background: var(--ink); border-color: var(--ink); font-weight: 600;
+}
+.st-key-start_box section[role="presentation"] > div { align-self: center; }
+.st-key-start_box section[role="presentation"] :is(small,span,div):not(button *) { color: var(--muted); font-size: 12px; }
+.st-key-start_box textarea:disabled { opacity: 1; -webkit-text-fill-color: var(--muted); }
+.st-key-prompts { gap: 8px; }
+.st-key-prompts button { padding: 8px 12px; color: var(--ink); }
+.st-key-prompts button:focus-visible { outline: 2px solid var(--ink); }
+.st-key-prompts button:hover { background: var(--selection); color: var(--ink); }
+.st-key-composer .stChatInput > div:focus-within, .st-key-start_box:focus-within {
+  border-color: var(--ink);
+}
+.st-key-composer .stChatInput > div:has(textarea:focus-visible) {
+  outline: 1px solid var(--ink);
+}
+.st-key-composer button:focus-visible { outline: 2px solid var(--ink); }
+.st-key-composer textarea, .st-key-start_box textarea { font-size: 16px; }
+
+/* Messages, review rows and aligned counts. */
+.st-key-workspace { gap: 14px; }
+.st-key-workspace:has(.st-key-plan_heading) { gap: 12px; }
+.st-key-workspace label:has(input[type=checkbox]:checked) svg polyline { stroke: var(--on-action); }
+.st-key-workspace label:has(input[type=checkbox]:focus-visible) {
+  outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px;
+}
+.st-key-plan_heading .stMarkdown p { font-size: 13px; color: var(--muted); }
+.st-key-workspace h3 { padding-bottom: 8px; }
+
+.st-key-dataset_bar {
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.st-key-file_info { min-width: 0; }
+.st-key-dataset_bar .st-key-provider_control button { overflow-wrap: anywhere; }
+.st-key-file_info .stText, .st-key-file_info pre {
+  font-family: inherit; font-size: 16px; font-weight: 600; white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.st-key-workspace [class*="st-key-request_"] .stMarkdown {
+  padding: 10px 16px; background-color: var(--surface); border-radius: 12px 12px 4px 12px; border: 1px solid var(--line);
+  max-width: min(70ch, 100%); overflow-wrap: anywhere;
+}
+.st-key-workspace [class*="st-key-answer_"] p { max-width: 74ch; font-size: 15px; }
+.st-key-actions { gap: 4px; }
+.st-key-actions button { padding-inline: 12px; min-height: 40px; }
+.st-key-workspace [class*="st-key-edit_"] button { padding-inline: 12px; }
+:is(.st-key-workspace, .st-key-rail, .st-key-welcome, .st-key-topline, [role=dialog])
+  :is(button, label, summary) p { font-size: 14px; }
+:is(.st-key-workspace,.st-key-welcome,[role=dialog]) .stElementContainer .stMarkdown p,
+.st-key-workspace .stText { overflow-wrap: anywhere; }
+.st-key-file_info .stMarkdown { color: var(--muted); }
+.st-key-workspace [class*="st-key-loss_"] p,
+.st-key-file_info .stMarkdown p { color: var(--muted); font-size: 13px; }
+.st-key-workspace [class*="st-key-loss_"] { padding-left: 24px; }
+/* Keep dark primary labels legible on a near-white button. */
+:is(.st-key-plan, [class*="st-key-commit_"], .st-key-approve, .st-key-revise, .st-key-prepare,
+    .st-key-preview, .st-key-history_export, .st-key-ai_save, .st-key-ai_offline, .st-key-save_name) button:not(:disabled),
+.st-key-composer .stChatInput button[aria-label="Send message"]:not(:disabled) {
+  color: var(--on-action);
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+.st-key-confirm_discard button:not(:disabled) {
+  color: var(--on-action); background: var(--ink); border-color: var(--ink);
+}
+:is(.st-key-plan,[class*="st-key-commit_"],.st-key-approve,.st-key-preview,.st-key-prepare,
+    .st-key-ai_save,.st-key-revise) button:hover { filter: brightness(.93); }
+.st-key-workspace [class*="st-key-step_"] {
+  border-bottom: 1px solid var(--line); padding-bottom: 10px;
+}
+
+.st-key-workspace table { font-size: 14px; width: 100%; }
+.st-key-workspace :is(td,th) { padding: 6px 12px; }
+.st-key-workspace .st-key-comparison table :is(td,th):not(:first-child) {
+  text-align: right !important; /* Numeric table cells have inline alignment. */
+  padding-inline: 12px;
+}
+.st-key-comparison table :is(td,th) > div { justify-content: end; }
+.st-key-comparison table :is(td,th):first-child > div { justify-content: start; }
+.st-key-comparison table { background: var(--surface); }
+.st-key-comparison table th { background: var(--selection); }
+.st-key-workspace .st-key-comparison table td:last-child { font-weight: 600; }
+.st-key-comparison table th p { font-weight: 500; color: var(--muted); }
+.st-key-workspace .st-key-comparison table :is(td,th) { padding-block: 4px; }
+
+@media (max-width: 720px) {
+  .st-key-welcome { padding-block-start: clamp(28px, 12dvh, 100px); }
+  .st-key-welcome h1 { font-size: 28px; }
+  .st-key-welcome > .stElementContainer > .stMarkdown p { font-size: 14px; }
+  .st-key-start_box { margin-top: 24px; }
+  .st-key-prompts { gap: 4px; }
+  .st-key-prompts button { padding: 4px 8px; min-height: 40px; }
+  .st-key-start_box section[role="presentation"] :is(div, small, span):not(button *) {
+    white-space: normal; overflow: visible; line-height: 1.4;
+  }
+  .st-key-workspace .st-key-comparison table :is(td,th):not(:first-child) { padding-inline: 6px; }
+  .st-key-workspace [class*="st-key-impact_"] > .stElementContainer:last-child {
+    flex-basis: 100%;
+  }
+  .st-key-workspace [class*="st-key-loss_"] { padding-left: 0; }
+  .st-key-workspace :is(td,th) { font-size: 13px; padding: 6px; }
+}
+@media (max-height: 610px) {
+  .st-key-welcome { padding-block-start: 12px; }
+}
