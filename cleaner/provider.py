@@ -264,6 +264,14 @@ INSTRUCTION = (
 )
 
 
+def _extract_json_text(text: str) -> str:
+    """Strip <think> blocks and markdown code fences from reasoning-model replies."""
+    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE).strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.DOTALL).strip()
+    return cleaned
+
+
 class Provider:
     """A client belongs to one saved configuration in one chat. No shared secret cache."""
 
@@ -323,7 +331,7 @@ class Provider:
                             if stop.is_set():
                                 raise Unavailable("cancelled")
                             data.extend(chunk)
-                            if len(data) > (4_000_000 if body is None else 65536):
+                            if len(data) > (4_000_000 if body is None else 131072):
                                 raise Unavailable("malformed response")
                         return json.loads(data)
                     if status in (401, 403):
@@ -407,7 +415,7 @@ class Provider:
         body: dict[str, object] = {
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
-            self.spec.token_field: 1024 if request else 16,
+            self.spec.token_field: 4096 if request else 512,
         }
         route = "/messages" if self.settings.provider == "ANTHROPIC" else "/chat/completions"
         if self.settings.provider == "OPENROUTER":
@@ -439,7 +447,7 @@ class Provider:
                 or self._secret_in(text)
             ):
                 raise ValueError
-            return Reply(content=SecretStr(text))
+            return Reply(content=SecretStr(_extract_json_text(text) if request else text))
         except Exception:
             raise Unavailable("malformed response") from None
 

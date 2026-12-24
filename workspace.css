@@ -39,7 +39,22 @@
   opacity: 1;
 }
 
-div:has(> [role=dialog]) { box-shadow: none; border-radius: 12px; }
+div:has(> [role=dialog]) { box-shadow: none; border-radius: 14px; }
+[role=dialog] {
+  max-width: min(860px, 94vw);
+  overflow-x: hidden;
+}
+[role=dialog] [data-testid="stRadio"] > div {
+  gap: 4px;
+}
+[role=dialog] [data-testid="stRadio"] label {
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+[role=dialog] [data-testid="stRadio"] label:has(input:checked) {
+  background: var(--selection);
+  font-weight: 600;
+}
 .st-key-workspace .stMultiSelect [data-tag] {
   color: var(--ink);
   background: var(--selection);

@@ -92,6 +92,11 @@ def update_env(updates: dict[str, str | None]) -> None:
     except Exception:
         tmp_path.unlink(missing_ok=True)
         raise
+    for name, val in updates.items():
+        if val is None:
+            os.environ.pop(name, None)
+        else:
+            os.environ[name] = val
 
 
 def env_provider_keys(provider: str) -> set[str]:
@@ -109,7 +114,9 @@ def env_provider_keys(provider: str) -> set[str]:
 def read_saved_provider() -> str:
     """Return the explicitly persisted default provider name, or empty string."""
     values = _read_dotenv()
-    return os.environ.get("AI_PROVIDER", values.get("AI_PROVIDER") or "").strip().upper()
+    if os.environ.get("AI_PROVIDER"):
+        return os.environ["AI_PROVIDER"].strip().upper()
+    return (values.get("AI_PROVIDER") or "").strip().upper()
 
 
 def read_settings(provider: str = "NVIDIA") -> Settings:

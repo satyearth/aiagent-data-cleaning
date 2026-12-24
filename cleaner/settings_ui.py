@@ -49,14 +49,71 @@ def _clear_saved_env(provider: str) -> None:
     update_env(updates)
 
 
-@st.dialog("Settings")
+@st.dialog("Settings", width="large")
 def settings_panel() -> None:
     saved: Provider | None = st.session_state.get("provider")
-    if saved:
-        st.caption(f"Selected · {saved.spec.label} · No live status")
-        st.text(saved.settings.model)
-    else:
-        st.caption("Offline · No model connection")
+    if msg := st.session_state.pop("settings_saved_notice", None):
+        st.success(msg)
+    nav_col, body_col = st.columns([1, 2.4], gap="large")
+    with nav_col:
+        section = st.radio(
+            "Settings section",
+            ["AI Providers", "Privacy & Workspace", "Appearance", "Advanced Settings"],
+            label_visibility="collapsed",
+            key="settings_section",
+        )
+        st.divider()
+        if saved:
+            st.caption(f"Active · {saved.spec.label}")
+            st.caption(saved.settings.model)
+        else:
+            st.caption("Active · Offline rules")
+    with body_col:
+        if section == "Privacy & Workspace":
+            st.markdown("#### Privacy & Workspace")
+            st.write(
+                "Only approved requests share anonymous summaries (row counts, column positions, "
+                "coarse types, and issue flags). Raw rows, headers, and chat text are never sent."
+            )
+            st.write(
+                "Saved configurations are written to local `.env` in plaintext and excluded from Git "
+                "by `.gitignore`. Other providers' credentials are preserved when switching."
+            )
+            st.write("Up to five isolated chats stay in memory. Download your work before reloading.")
+            return
+        if section == "Appearance":
+            st.markdown("#### Appearance")
+            st.write("Choose Light, Dark, or System from the top-right Streamlit menu (`⋮`).")
+            st.caption(
+                "The workspace uses warm neutral light and charcoal dark tokens "
+                "with high-contrast typography and responsive spacing."
+            )
+            return
+        if section == "Advanced Settings":
+            st.markdown("#### Advanced Settings")
+            target = saved.settings.provider if saved else "NVIDIA"
+            env_cfg = read_settings(target)
+            timeout_val = st.slider(
+                "Default timeout (seconds)",
+                2,
+                90,
+                env_cfg.timeout,
+                key="ai_adv_timeout",
+            )
+            if st.button("Save timeout", type="primary", key="ai_adv_save"):
+                update_env({"AI_TIMEOUT": str(timeout_val)})
+                st.session_state.settings_saved_notice = f"Saved timeout ({timeout_val}s) to .env."
+                st.rerun()
+            st.caption(
+                "Model discovery may be incomplete or include non-chat models. "
+                "Local servers require explicit loopback URLs with port ≥ 1024 and `/v1`."
+            )
+            return
+        _render_ai_providers(saved)
+
+
+def _render_ai_providers(saved: Provider | None) -> None:
+    st.markdown("#### AI Providers")
     choices = ["OFFLINE", *PROVIDERS]
     selected = st.selectbox(
         "AI provider",
@@ -69,26 +126,16 @@ def settings_panel() -> None:
     if saved and st.button("Go offline for this chat", type="tertiary", key="ai_clear"):
         clear_provider()
         st.rerun()
-    with st.expander("Privacy and workspace"):
-        st.write(
-            "Only approved requests share anonymous summaries. "
-            "Small groups can still be identifiable."
-        )
-        st.write(
-            "Saved configurations are stored in local .env in plaintext "
-            "and excluded from Git by .gitignore."
-        )
-        st.write("Up to five chats stay in memory. Download your work before reloading.")
-        st.caption("Appearance · Choose Light, Dark or System from the top-right menu (⋮).")
     if selected == "OFFLINE":
         st.caption(
-            "Profiles, cleaning plans and exports run on this computer. "
+            "Profiles, cleaning plans and exports run locally. "
             "Saved provider keys remain in .env unless explicitly removed."
         )
         if st.button("Save configuration", type="primary", key="ai_offline"):
             clear_provider()
             if read_saved_provider() in PROVIDERS:
                 update_env({"AI_PROVIDER": None})
+            st.session_state.settings_saved_notice = "Switched default mode to Offline rules."
             st.rerun()
         return
     spec = PROVIDERS[selected]
@@ -231,6 +278,9 @@ def settings_panel() -> None:
             clear_provider()
             st.session_state.no_env = False
             st.session_state.provider = client
+            st.session_state.settings_saved_notice = (
+                f"Saved {client.spec.label} ({client.settings.model}) to local .env."
+            )
             st.rerun()
     except Unavailable as exc:
         st.error(
