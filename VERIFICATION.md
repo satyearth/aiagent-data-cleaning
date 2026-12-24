@@ -1,6 +1,16 @@
 # Local verification
 
-## Final release verification · 23 December 2026
+## Final release verification · 25 December 2026
+
+- **Regression suite (`pytest`):** **209 passed, 0 failed** in 32.26s. The two tests in `tests/test_app.py` (`test_nvidia_requires_opt_in_and_only_runs_on_suggestion`, `test_all_analysis_prompts_remain_local_when_provider_enabled`) are now isolated from the user's local `.env` by patching `cleaner.config.read_saved_provider`.
+- **Live NVIDIA verification:** Verified against `https://integrate.api.nvidia.com/v1` using `nvidia/nemotron-3.5-lightning-30b-a3b` with `chat_template_kwargs: {"enable_thinking": false}`:
+  - `test_connection()` returned `True` (256-token budget).
+  - `generate_structured_plan()` succeeded in under 2 seconds (`reasoning_tokens: 0`) and returned a valid Pydantic-checked `Selection` (`trim`, `mode`, `snake_case`).
+- **Configuration persistence:** `update_env()` atomically updates `.env` and syncs changes/removals to `os.environ`; `read_saved_provider()` handles empty `AI_PROVIDER` values cleanly; the Settings modal (`width="large"`, vertical section navigation) displays a confirmation notice on save.
+- **UI & screenshots:** User-approved screenshots added to `docs/screenshots/chat-interface.png` and `docs/screenshots/cleaning-workspace.png`.
+- **Other providers:** The other 15 provider adapters remain mock-tested only.
+
+## Previous verification · 23 December 2026
 
 All **209 tests** passed with warnings treated as errors (204 baseline tests plus 5 new tests in `tests/test_persistence.py` covering `.env` persistence, browser-refresh/restart restoration, provider isolation on switch/remove, safe error fallback codes, and anonymous column follow-up responses). Registry checks confirmed **39 cleaning operations** across 8 groups and **16 provider adapters**. No live AI API requests were made.
 

@@ -11,6 +11,16 @@ Local-first conversational data cleaning in a single Streamlit page. All 39 clea
 - **Multi-chat workspace** — Up to five isolated in-memory chats with warm neutral light and charcoal dark themes (switch in the top-right `⋮` menu).
 - **16 optional AI providers** — OpenAI, Google Gemini, Anthropic Claude, NVIDIA NIM, DeepSeek, xAI Grok, Groq, Mistral AI, OpenRouter, Together AI, Cerebras, Hugging Face, Azure OpenAI, Ollama, LM Studio and Custom OpenAI-compatible endpoints. See [PROVIDERS.md](PROVIDERS.md).
 
+## Screenshots
+
+### Chat Interface
+
+![Data Cleaning Agent chat interface](docs/screenshots/chat-interface.png)
+
+### Data Cleaning Workspace
+
+![Data Cleaning Agent cleaning workspace](docs/screenshots/cleaning-workspace.png)
+
 ## Installation & launch
 
 Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
@@ -33,7 +43,7 @@ Open `http://127.0.0.1:8501`. Press `Ctrl+C` in the terminal to stop the server.
 ## AI configuration & offline mode
 
 - **Offline by default** — No network requests are made unless you configure a provider and explicitly authorize a request.
-- **Settings & persistence** — Choose a provider, enter a masked API key (when required), model ID, and applicable base URL, optionally click **List models** or **Test connection**, and click **Save configuration**. Saving writes `AI_PROVIDER`, `<PREFIX>_MODEL`, `AI_TIMEOUT`, applicable `<PREFIX>_BASE_URL`, and `<PREFIX>_API_KEY` to local `.env` in plaintext (excluded from Git by `.gitignore`). Saved configurations restore automatically on startup, browser refresh, server restart, new chats, and new uploads. Other providers' credentials are preserved when switching.
+- **Settings & persistence** — Choose a provider in the large Settings modal (with vertical navigation: AI Providers, Privacy & Workspace, Appearance, Advanced Settings), enter a masked API key (when required), model ID, and applicable base URL, optionally click **List models** or **Test connection**, and click **Save configuration**. Saving writes `AI_PROVIDER`, `<PREFIX>_MODEL`, `AI_TIMEOUT`, applicable `<PREFIX>_BASE_URL`, and `<PREFIX>_API_KEY` to local `.env` in plaintext (excluded from Git by `.gitignore`), syncs updates to `os.environ`, and shows a confirmation notice. Other providers' credentials are preserved when switching.
 - **Per-request consent** — In a cleaning plan, expand the provider panel to inspect the exact endpoint and JSON payload before clicking **Send this request once**. Failures fall back to offline recommendations with a safe error code.
 - **Clearing credentials** — Use **Go offline for this chat** to switch the current chat offline without deleting `.env`, or **Remove saved .env credentials** to delete only that provider's entries from `.env`.
 - **Placeholders** — Set `MISSING_PLACEHOLDERS=N/A,NULL,Unknown` in `.env` or environment (empty disables hints). See [.env.example](.env.example) for variable names.
@@ -49,7 +59,7 @@ Open `http://127.0.0.1:8501`. Press `Ctrl+C` in the terminal to stop the server.
 
 ## Known limitations
 
-- All 16 provider adapters are mock-tested only; live API compatibility, billing and model availability require verification with your account.
+- **NVIDIA NIM live verification** — `nvidia/nemotron-3.5-lightning-30b-a3b` is live-verified for both connection testing and structured cleaning-plan recommendations using `chat_template_kwargs: {"enable_thinking": false}`, lean token limits (256 test / 1024 planning), and strict Pydantic JSON validation (with `<think>` and code-fence stripping). The other 15 provider adapters are mock-tested only; live API compatibility, billing and model availability require verification with your account.
 - **Open dependency finding** — [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) (`CVE-2026-137940`) affects Pillow 13.0.0 (pulled in by Streamlit). No patched version is published on PyPI yet. This app does not call `ImageMath`.
 - Chats live in server memory; refreshing the page or stopping the server clears unsaved sessions.
 - XLSX loading reads the first worksheet only and rejects formulas and error cells.

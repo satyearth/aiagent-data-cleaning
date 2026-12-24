@@ -4,14 +4,14 @@ Start in **Settings**. Offline rules need no server. Choose a service, supply it
 
 ## Adapter status
 
-Every row was tested with synthetic HTTP requests and responses. No service has been live verified. Keys, current model availability, region, account permissions and billing require confirmation with the service. Follow the linked provider documentation before configuring an endpoint. The prefix identifies environment variables in [.env.example](.env.example).
+Every row was tested with synthetic HTTP requests and responses. **NVIDIA NIM** (`nvidia/nemotron-3.5-lightning-30b-a3b`) has also been live-verified for both connection testing and structured cleaning-plan recommendations. The other 15 providers have not been live-verified; keys, current model availability, region, account permissions and billing require confirmation with each service. Follow the linked provider documentation before configuring an endpoint. The prefix identifies environment variables in [.env.example](.env.example).
 
 | Service and documentation | Prefix | Status | Connection and discovery |
 |---|---|---|---|
 | [OpenAI](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) | OPENAI | Mock tested · key required | Chat Completions, models list |
 | [Google Gemini](https://ai.google.dev/gemini-api/docs/openai) | GEMINI | Mock tested · key required | Compatible chat, native [model listing](https://aistudio.google.com/api-reference/models/list-models) with Google key header |
 | [Anthropic Claude](https://platform.claude.com/docs/en/api/migration-2026-10-21) | ANTHROPIC | Mock tested · key required | Native Messages and [models](https://platform.claude.com/docs/en/api/models/list), API key and version headers |
-| [NVIDIA NIM](https://docs.nvidia.com/nemo-helix/latest/documentation/models-and-inference) | NVIDIA | Mock tested · key required | Hosted compatible chat and models, separate SDK suggestion shortcut |
+| [NVIDIA NIM](https://docs.nvidia.com/nemo-helix/latest/documentation/models-and-inference) | NVIDIA | Live verified (`nvidia/nemotron-3.5-lightning-30b-a3b`) · key required | Hosted compatible chat and models, `chat_template_kwargs: {"enable_thinking": false}`, separate SDK suggestion shortcut |
 | [DeepSeek](https://api-docs.deepseek.com/api/create-chat-completion/) | DEEPSEEK | Mock tested · key required | Compatible chat and [models](https://api-docs.deepseek.com/api/list-models) |
 | [xAI Grok](https://docs.grok.com/developers/rest-api-reference/inference/chat-completions.md) | XAI | Mock tested · key required | Compatible chat and [models](https://docs.grok.com/developers/rest-api-reference/inference/models.md) |
 | [Groq](https://console.groq.com/docs/api-reference) | GROQ | Mock tested · key required | Compatible chat and models |
@@ -27,7 +27,7 @@ Every row was tested with synthetic HTTP requests and responses. No service has 
 
 The common contract posts a single user message to `/chat/completions` under the configured base and expects text at `choices[0].message.content`. The standard listing uses `GET /models` with `data[].id`. Azure uses the `api-key` header and requires a base of the form `https://<resource>.openai.azure.com/openai/v1`. Custom bases must have a public DNS name, HTTPS port 443 and a simple path including any API version. Never include credentials in the URL. Redirects and environment proxies are disabled. Custom and Azure connections check resolved addresses and pin the connection to a checked public address with TLS hostname verification.
 
-The app does not assume streaming, native JSON schema support or vendor tool calling. It asks for text JSON, validates a small selection locally and invokes its own approved registry. Discovery is a bounded first page, up to 1,000 entries and five minutes per client. Some entries may be unavailable or unsuitable. Model-specific parameters can differ. Use manual entry if discovery fails. Output is limited to 1,024 requested tokens for planning and 16 for connection tests, subject to server support. A reasoning model may exhaust its allowance before responding.
+The app does not assume streaming, native JSON schema support or vendor tool calling. It asks for text JSON, validates a small selection locally and invokes its own approved registry. Discovery is a bounded first page, up to 1,000 entries and five minutes per client. Some entries may be unavailable or unsuitable. Model-specific parameters can differ. Use manual entry if discovery fails. Output is limited to 1,024 requested tokens for planning and 256 for connection tests, subject to server support. NVIDIA requests pass `chat_template_kwargs: {"enable_thinking": false}` so reasoning models return concise JSON without exhausting the token budget. Response parsing strips `<think>...</think>` blocks and markdown code fences before strict Pydantic validation.
 
 ## Privacy and controls
 
