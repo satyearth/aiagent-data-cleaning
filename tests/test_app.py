@@ -51,6 +51,7 @@ def test_nvidia_requires_opt_in_and_only_runs_on_suggestion() -> None:
     settings = Settings(api_key=SecretStr("synthetic"), model="test-model")
     with (
         patch("cleaner.config.read_settings", return_value=settings),
+        patch("cleaner.config.read_saved_provider", return_value=""),
         patch("cleaner.agent.request_advice", return_value="missing") as advice,
     ):
         app = AppTest.from_file(str(APP), default_timeout=15).run()
@@ -78,6 +79,7 @@ def test_all_analysis_prompts_remain_local_when_provider_enabled() -> None:
     settings = Settings(api_key=SecretStr("synthetic"), model="test-model")
     with (
         patch("cleaner.config.read_settings", return_value=settings),
+        patch("cleaner.config.read_saved_provider", return_value=""),
         patch("cleaner.agent.request_advice") as advice,
     ):
         app = AppTest.from_file(str(APP), default_timeout=15).run()

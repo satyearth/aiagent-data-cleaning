@@ -415,11 +415,13 @@ class Provider:
         body: dict[str, object] = {
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
-            self.spec.token_field: 4096 if request else 512,
+            self.spec.token_field: 1024 if request else 256,
         }
         route = "/messages" if self.settings.provider == "ANTHROPIC" else "/chat/completions"
         if self.settings.provider == "OPENROUTER":
             body["provider"] = {"allow_fallbacks": False}
+        if self.settings.provider == "NVIDIA":
+            body["chat_template_kwargs"] = {"enable_thinking": False}
         return Preview(
             provider=self.settings.provider,
             endpoint=self.base + route,
