@@ -23,7 +23,7 @@ All **209 tests** passed with warnings treated as errors (204 baseline tests plu
 - `uv run --locked ty check` — passed
 - `uv lock --check` & `uv pip check` — passed (58 resolved, 57 compatible)
 - `detect-secrets 1.5.0` scan (excluding `.venv`, caches, `.env`, `uv.lock`) — 0 findings
-- `uv audit --locked` — 1 known unresolved upstream advisory: **Pillow 13.0.0** ([GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) / `CVE-2026-137940`, ImageMath integer division/modulo exception on crafted mode-`I` TIFFs containing `INT32_MIN`). Direct check of `https://pypi.org/pypi/pillow/json` confirmed `13.0.0` is the latest published release. Pillow is pulled in transitively by Streamlit only; source scans found zero `ImageMath` references across the project, Streamlit, and openpyxl. The audit remains enabled and informational in CI until a patched release is published.
+- `uv audit --locked` — 1 known unresolved upstream advisory: **Pillow 13.0.0** ([GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) / `CVE-2026-137940`, ImageMath integer division/modulo exception on crafted mode-`I` TIFFs containing `INT32_MIN`). Direct check of `https://pypi.org/pypi/pillow/json` confirmed `13.0.0` is the latest published release. Pillow is pulled in transitively by Streamlit only; source scans found zero `ImageMath` references across the project, Streamlit, and openpyxl. The audit remains informational until a patched release is published.
 
 ### Profiling benchmarks (`benchmark.py`, ms)
 
