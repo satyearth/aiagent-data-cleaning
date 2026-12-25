@@ -9,8 +9,10 @@ htmlcov/
 build/
 dist/
 *.egg-info/
-.env*
-!.env.example
+.env
+.cleaner_state.json*
+!.env
+.cleaner_state.json.example
 .streamlit/secrets.toml
 *.log
 data/

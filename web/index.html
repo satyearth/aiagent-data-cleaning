@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Data cleaner</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171715'/%3E%3Crect x='8' y='9' width='16' height='14' rx='2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M8 14h16M8 19h16' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div id="shell" class="app-shell">
+    <button id="scrim" class="scrim" aria-label="Close navigation" hidden></button>
+    <aside id="sidebar" class="sidebar" aria-label="Navigation">
+      <div class="brand">
+        <span class="brand-mark" data-icon="table"></span>
+        <div class="brand-text">Data cleaner</div>
+        <button id="collapse-sidebar" class="icon-btn" title="Collapse sidebar" aria-label="Collapse sidebar" data-icon="panel"></button>
+      </div>
+      <div class="side-main">
+        <button id="new-chat" class="btn primary new-chat"><span data-icon="plus"></span> New chat <span class="shortcut">Alt N</span></button>
+        <div class="section-heading">Recent chats</div>
+        <div id="history" class="history"></div>
+      </div>
+      <div class="side-footer">
+        <button id="clear-history" class="nav-btn danger-hover"><span data-icon="trash"></span><span>Clear history</span></button>
+        <button id="settings-nav" class="nav-btn"><span data-icon="settings"></span><span>Settings</span></button>
+        <button id="theme-toggle" class="nav-btn"><span data-icon="moon"></span><span id="theme-label">Dark mode</span></button>
+        <div class="local-label"><span class="status-dot"></span> Local workspace</div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="top-title">
+          <button id="open-sidebar" class="icon-btn" aria-label="Open sidebar" title="Open sidebar" data-icon="panel"></button>
+          <div id="chat-title" class="truncate">New chat</div>
+        </div>
+        <div class="top-actions">
+          <button id="model-button" class="model-button" title="Configure AI provider">
+            <span id="model-dot" class="status-dot off"></span>
+            <div class="model-text">
+              <span id="model-name">Offline rules</span>
+              <small id="model-provider">Local only</small>
+            </div>
+            <span data-icon="chevron-down"></span>
+          </button>
+        </div>
+      </header>
+
+      <div id="workspace-body" class="workspace-body">
+        <div id="scroll-area" class="scroll-area">
+          <!-- Welcome screen -->
+          <div id="welcome" class="welcome">
+            <div class="welcome-mark" data-icon="table"></div>
+            <h1>Clean your data with confidence.</h1>
+            <p class="welcome-description">Upload CSV, XLSX, JSON or Parquet locally. Profile issues, review editable plans, and approve every change before modifying a working copy.</p>
+            <div class="connect-card">
+              <span class="connect-icon" data-icon="upload"></span>
+              <div>
+                <strong>Attach a dataset</strong>
+                <p>Max 20 MB · CSV, XLSX, JSON, Parquet · Stays in memory only</p>
+              </div>
+              <div class="connect-actions">
+                <button id="sample-btn" class="btn secondary">Try sample</button>
+                <label class="btn primary file-label">
+                  Upload
+                  <input id="welcome-file" type="file" accept=".csv,.xlsx,.json,.parquet" hidden>
+                </label>
+              </div>
+            </div>
+            <div class="quick-prompts">
+              <button type="button" class="chip" data-sample-prompt="Analyze my dataset">Analyze data</button>
+              <button type="button" class="chip" data-sample-prompt="Show missing values">Clean missing values</button>
+              <button type="button" class="chip" data-sample-plan="general">Review cleaning plan</button>
+            </div>
+          </div>
+
+          <!-- Active workspace -->
+          <div id="active-workspace" class="active-workspace" hidden>
+            <div class="dataset-bar">
+              <div class="dataset-meta">
+                <strong id="dataset-name" class="truncate">dataset.csv</strong>
+                <span id="dataset-summary" class="muted">0 rows · 0 columns</span>
+              </div>
+              <div class="dataset-actions">
+                <button id="btn-undo" class="btn secondary small" disabled>Undo</button>
+                <button id="btn-restore" class="btn secondary small" disabled>Restore</button>
+                <button id="btn-export" class="btn secondary small">Export</button>
+                <button id="btn-detach" class="icon-btn" title="Detach dataset" aria-label="Detach dataset" data-icon="x"></button>
+              </div>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Workspace views">
+              <button type="button" role="tab" data-tab="overview" class="active" aria-selected="true">Overview</button>
+              <button type="button" role="tab" data-tab="preview" aria-selected="false">Data preview</button>
+              <button type="button" role="tab" data-tab="findings" aria-selected="false">Quality findings</button>
+              <button type="button" role="tab" data-tab="plan" aria-selected="false">Cleaning plan</button>
+              <button type="button" role="tab" data-tab="results" aria-selected="false">Results &amp; history</button>
+            </div>
+
+            <div id="tab-overview" class="tab-panel"></div>
+            <div id="tab-preview" class="tab-panel" hidden></div>
+            <div id="tab-findings" class="tab-panel" hidden></div>
+            <div id="tab-plan" class="tab-panel" hidden></div>
+            <div id="tab-results" class="tab-panel" hidden></div>
+
+            <div id="messages" class="messages" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="composer-dock">
+          <form id="composer" class="composer">
+            <label for="question" class="sr-only">Ask about your data</label>
+            <textarea id="question" placeholder="Ask about your data…" rows="1" maxlength="500"></textarea>
+            <div class="composer-toolbar">
+              <div class="composer-left">
+                <label class="icon-btn file-label" title="Attach dataset (CSV, XLSX, JSON, Parquet)" aria-label="Attach dataset" data-icon="paperclip">
+                  <input id="composer-file" type="file" accept=".csv,.xlsx,.json,.parquet" hidden>
+                </label>
+                <span class="toolbar-divider"></span>
+                <span id="composer-source" class="composer-source truncate">No dataset attached</span>
+              </div>
+              <button id="send" class="icon-btn send-btn" type="submit" aria-label="Send message" title="Send message" data-icon="arrow-up" disabled></button>
+            </div>
+          </form>
+          <div class="composer-caption">
+            <span>All cleaning requires explicit approval.</span>
+            <span>Original uploads are never modified.</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <dialog id="settings-modal" class="dialog" aria-labelledby="settings-title">
+    <header class="dialog-header">
+      <div>
+        <h2 id="settings-title">Settings</h2>
+        <p>Local-first configuration. Saved credentials stay in gitignored <code>.env</code>.</p>
+      </div>
+      <button id="close-settings" class="icon-btn" data-icon="x" aria-label="Close settings"></button>
+    </header>
+    <div class="settings-grid">
+      <nav class="settings-nav" aria-label="Settings sections">
+        <button type="button" class="settings-tab active" data-section="providers">AI Providers</button>
+        <button type="button" class="settings-tab" data-section="privacy">Privacy &amp; Workspace</button>
+        <button type="button" class="settings-tab" data-section="appearance">Appearance</button>
+        <button type="button" class="settings-tab" data-section="advanced">Advanced</button>
+      </nav>
+      <div id="settings-body" class="settings-body"></div>
+    </div>
+    <div id="settings-feedback" class="feedback" role="status" hidden></div>
+  </dialog>
+
+  <!-- Export Modal -->
+  <dialog id="export-modal" class="dialog small-dialog" aria-labelledby="export-title">
+    <header class="dialog-header">
+      <div>
+        <h2 id="export-title">Export cleaned data</h2>
+        <p>In-memory downloads with fixed filenames and formula protection.</p>
+      </div>
+      <button id="close-export" class="icon-btn" data-icon="x" aria-label="Close export"></button>
+    </header>
+    <div id="export-body" class="export-body"></div>
+  </dialog>
+
+  <!-- Confirm Dialog -->
+  <dialog id="confirm-modal" class="confirm-dialog" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <div id="confirm-input-wrap"></div>
+    <div class="form-actions">
+      <button id="confirm-cancel" class="btn secondary">Cancel</button>
+      <button id="confirm-ok" class="btn primary">Confirm</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
