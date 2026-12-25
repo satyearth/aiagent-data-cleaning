@@ -1,5 +1,12 @@
 # Local verification
 
+## Security remediation & standalone FastAPI migration · 25 December 2026
+
+- **Revoked-key incident disclosure:** Commit `58d0158` accidentally staged and pushed `.env` (containing `AI_PROVIDER`, `NVIDIA_MODEL`, `AI_TIMEOUT`, and `NVIDIA_API_KEY`) because a previous `.gitignore` edit introduced an unintended `!.env` negation rule. Commit `79b8c06` removed `.env` from `HEAD` without rewriting Git history. The exposed NVIDIA API key has been **revoked by the user**. Historical copies remain in Git history unless explicitly rewritten in the future.
+- **Safeguards added:** Fixed `.gitignore` to cleanly ignore `.env`, `.env.*`, `.cleaner_state.json`, and `.cleaner_state.json.*` while keeping `!.env.example`. Installed a local `.git/hooks/pre-push` hook that blocks pushes containing sensitive files.
+- **Dependency cleanup:** `uv remove streamlit` uninstalled 19 packages including `pillow==13.0.0`, eliminating the `GHSA-rr9w-vmjp-9cg9` / `CVE-2026-137940` advisory from the environment.
+- **FastAPI migration:** Legacy Streamlit `AppTest` files (`test_app.py`, `test_persistence.py`, `test_workflow.py`, `test_workspace.py`) were replaced by FastAPI `TestClient` tests in `tests/test_fastapi.py` and `tests/test_safety.py`.
+
 ## Final release verification · 25 December 2026
 
 - **Regression suite (`pytest`):** **209 passed, 0 failed** in 32.26s. The two tests in `tests/test_app.py` (`test_nvidia_requires_opt_in_and_only_runs_on_suggestion`, `test_all_analysis_prompts_remain_local_when_provider_enabled`) are now isolated from the user's local `.env` by patching `cleaner.config.read_saved_provider`.

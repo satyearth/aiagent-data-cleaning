@@ -100,12 +100,21 @@ def test_output_cap_and_credential_echo() -> None:
 
 
 def test_wide_ui_and_empty_upload() -> None:
-    from streamlit.testing.v1 import AppTest
+    from fastapi.testclient import TestClient
 
-    a = AppTest.from_file("../streamlit_app.py", default_timeout=25).run()
-    a.file_uploader[0].upload("empty.csv", b"empty\n").run()
-    assert a.error and not a.exception and not a.session_state.get("dataset")
+    import app as main_app
+
+    client = TestClient(main_app.app)
+    cid = client.get("/api/state").json()["active_id"]
+    empty = client.post(
+        f"/api/chats/{cid}/upload",
+        files={"file": ("empty.csv", b"empty\n", "text/csv")},
+    )
+    assert empty.status_code == 400
     data = ",".join("item_" + str(i) for i in range(250)) + "\n" + ",".join(["item"] * 250)
-    a.file_uploader[0].upload("wide.csv", data.encode()).run()
-    a.button(key="data_preview").click().run()
-    assert not a.exception and len(a.dataframe[0].value) == 250
+    wide = client.post(
+        f"/api/chats/{cid}/upload",
+        files={"file": ("wide.csv", data.encode(), "text/csv")},
+    )
+    assert wide.status_code == 200
+    assert wide.json()["chat"]["profile"]["columns"] == 250

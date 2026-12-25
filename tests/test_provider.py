@@ -13,7 +13,15 @@ from cleaner.session import Session
 CONFIG = Settings(api_key=SecretStr("synthetic-test-token"), model="test-model")
 
 
-def test_environment_precedence_and_redaction(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_environment_precedence_and_redaction(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: object
+) -> None:
+    from pathlib import Path
+
+    monkeypatch.setattr("cleaner.config._ENV_PATH", Path(str(tmp_path)) / ".env")
+    monkeypatch.delenv("AI_TIMEOUT", raising=False)
+    monkeypatch.delenv("AI_RETRIES", raising=False)
+    monkeypatch.delenv("MISSING_PLACEHOLDERS", raising=False)
     monkeypatch.setenv("NVIDIA_API_KEY", "synthetic-test-token")
     monkeypatch.setenv("NVIDIA_MODEL", " test-model ")
     settings = read_settings()

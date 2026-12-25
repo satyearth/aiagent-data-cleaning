@@ -188,7 +188,7 @@ code { font-family: var(--mono); font-size: 12px; background: var(--raised); pad
   width: 48px; height: 48px; border-radius: 12px;
   background: var(--accent-soft); color: var(--text); margin-bottom: 18px;
 }
-.welcome h1 { font-size: 32px; line-height: 1.18; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
+.welcome h1 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
 .welcome-description { color: var(--muted); font-size: 15px; max-width: 54ch; margin-bottom: 24px; }
 .connect-card {
   width: 100%; display: flex; align-items: center; gap: 14px; text-align: left;
@@ -312,7 +312,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
   display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   padding: 16px 20px; border-bottom: 1px solid var(--line);
 }
-.dialog-header h2 { font-size: 18px; font-weight: 700; }
+.dialog-header h2 { font-size: 20px; font-weight: 700; }
 .dialog-header p { font-size: 12px; color: var(--muted); margin-top: 3px; }
 .settings-grid { display: grid; grid-template-columns: 180px minmax(0, 1fr); min-height: 360px; max-height: calc(88dvh - 110px); overflow: auto; }
 .settings-nav { border-right: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 4px; background: var(--sidebar); }

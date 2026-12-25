@@ -10,9 +10,10 @@ build/
 dist/
 *.egg-info/
 .env
-.cleaner_state.json*
-!.env
-.cleaner_state.json.example
+.env.*
+!.env.example
+.cleaner_state.json
+.cleaner_state.json.*
 .streamlit/secrets.toml
 *.log
 data/
